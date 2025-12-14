@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Organization Details</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>User Organization Request Details</h2>
+
+<section>
+    <h3>User Information</h3>
+    <p><strong>Full Name:</strong> <span th:text="${user.firstName + ' ' + user.lastName}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+    <p><strong>Role:</strong> <span th:text="${user.role}"></span></p>
+    <p><strong>Active:</strong> <span th:text="${user.active}"></span></p>
+</section>
+
+<section>
+    <h3>Organization Information</h3>
+
+    <div th:if="${organization != null}">
+        <p><strong>Organization ID:</strong> <span th:text="${organization.id}"></span></p>
+        <p><strong>Name:</strong> <span th:text="${organization.name}"></span></p>
+        <p><strong>Type:</strong> <span th:text="${organization.type}"></span></p>
+        <p><strong>Active:</strong> <span th:text="${organization.active}"></span></p>
+    </div>
+
+    <div th:if="${organization == null}">
+        <p style="color: red;">This user does not belong to any organization.</p>
+    </div>
+</section>
+
+</body>
+</html>

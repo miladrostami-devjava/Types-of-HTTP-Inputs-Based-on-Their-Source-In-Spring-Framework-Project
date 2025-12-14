@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Create User</title></head>
+<body>
+
+<h2>Create New User</h2>
+
+<form th:action="@{/users/create}" th:object="${userForm}" method="post" enctype="multipart/form-data">
+
+    First Name: <input th:field="*{firstName}" /><br/>
+    Last Name: <input th:field="*{lastName}" /><br/>
+    Age: <input th:field="*{age}" /><br/>
+    Email: <input th:field="*{email}" /><br/>
+
+    Active: <input type="checkbox" th:field="*{active}" /><br/>
+
+    Role:
+    <select th:field="*{role}">
+        <option value="ADMIN">ADMIN</option>
+        <option value="USER">USER</option>
+    </select><br/>
+
+    Profile Image: <input type="file" name="profileImage"/><br/>
+
+    <button type="submit">Save</button>
+</form>
+
+<div th:if="${success}">
+    <p>User saved successfully.</p>
+</div>
+
+</body>
+</html>
